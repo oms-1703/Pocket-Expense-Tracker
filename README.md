@@ -64,15 +64,11 @@ Pocket started as a Google Stitch mobile prototype and was unified into a single
 
 ---
 
-## Screenshots
+## **Screenshots**
 
-> **Note:** These are placeholder slots. Add real device or emulator captures (for example, under `docs/screenshots/`) and update the image paths below.
-
-| First-Time Onboarding (`+91` + PIN) | PIN Lock Screen | Personal Expenses Hub |
-| :---: | :---: | :---: |
-| *Screenshot placeholder (`onboarding.png`)* | *Screenshot placeholder (`pin-lock.png`)* | *Screenshot placeholder (`hub.png`)* |
-| **Money Spent (Categories)** | **Fixed Expense Rules** | **Track Expenses Summary** |
-| *Screenshot placeholder (`money-spent.png`)* | *Screenshot placeholder (`fixed-rules.png`)* | *Screenshot placeholder (`track-expenses.png`)* |
+| Dashboard | Add Expense | Expense History |
+|:---:|:---:|:---:|
+| ![Dashboard](screenshots/dashboard.png.jpeg) | ![Add Expense](screenshots/add-expense.png.jpeg) | ![Expense History](screenshots/history.png.jpeg) |
 
 ---
 
