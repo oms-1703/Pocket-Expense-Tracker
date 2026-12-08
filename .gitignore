@@ -1,0 +1,73 @@
+# Dependencies
+node_modules/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Android / Gradle / Capacitor build & generated files
+local.properties
+android/local.properties
+.gradle/
+android/.gradle/
+build/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+*.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+*.class
+
+# Signing keys, credentials, secrets & cloud configs
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.mobileprovision
+.env
+.env.*
+!.env.example
+google-services.json
+firebase-debug.log
+secrets/
+*credentials*.json
+*service-account*.json
+
+# Personal user data & local databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.realm
+user-data/
+exports/
+
+# Local project backup archives (kept locally on disk, excluded from GitHub)
+_backup/
+
+# Logs, temporary files, IDE & OS metadata
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.iml
+.vscode/
+captures/

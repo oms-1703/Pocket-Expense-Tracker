@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pocket — Personal Expenses</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#E3B887',
+            'cream-card': '#FAF4EC',
+            'on-cream-card': '#1E1610',
+            'on-cream-muted': '#574538',
+            'cream-input': '#FFFDF9',
+            'cream-border': '#DFD1BF',
+            'cream-hover': '#EFE5D8',
+            'brown-badge': '#EFE1CE',
+            'on-brown-badge': '#4A2C16',
+            'brown-primary': '#6B3E20',
+            'on-brown-primary': '#FAF4EC',
+            'brown-primary-hover': '#542F17',
+            'cream-error': '#A62626',
+            'warm-accent': '#E3B887',
+            'dark-primary': '#7A4928',
+            'dark-on-primary': '#FAF4EC',
+            'dark-primary-container': '#5C341A',
+            'dark-on-primary-container': '#FAF4EC',
+            'dark-secondary': '#C8B6A2',
+            'dark-on-secondary': '#1E1610',
+            'dark-secondary-container': '#362519',
+            'dark-on-secondary-container': '#F5E6D3',
+            'dark-tertiary': '#E3B887',
+            'dark-on-tertiary': '#2B1A0D',
+            'dark-tertiary-container': '#4A301D',
+            'dark-on-tertiary-container': '#F5E6D3',
+            'dark-error': '#F28B82',
+            'dark-on-error': '#3B0A06',
+            'dark-error-container': '#6B1D17',
+            'dark-on-error-container': '#FADAD6',
+            'dark-background': '#141210',
+            'dark-on-background': '#F6EFE6',
+            'dark-surface': '#141210',
+            'dark-surface-container-lowest': '#1C1815',
+            'dark-surface-container-low': '#241E1A',
+            'dark-surface-container': '#2D251F',
+            'dark-surface-container-high': '#362C25',
+            'dark-surface-container-highest': '#40342C',
+            'dark-on-surface': '#F6EFE6',
+            'dark-surface-variant': '#362519',
+            'dark-on-surface-variant': '#D6C8B8',
+            'dark-outline': '#9C8B7A',
+            'dark-outline-variant': '#4A382B',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '20px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'headline': ['"Outfit"', 'sans-serif'],
+            'title': ['"Commissioner"', 'sans-serif'],
+            'body': ['"Commissioner"', 'sans-serif'],
+            'label': ['"Commissioner"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '4px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Outfit:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=5">
+</head>
+<body class="bg-[#0B0A09] text-dark-on-surface font-body antialiased min-h-screen">
+  <div id="app-shell" class="relative min-h-screen w-full max-w-[390px] mx-auto bg-dark-surface overflow-x-hidden shadow-2xl">
+    <!-- Subtle money/receipt pattern fallback underneath + Stitch background artwork -->
+    <div class="pocket-bg-pattern absolute inset-0 pointer-events-none select-none" aria-hidden="true"></div>
+    <img
+      src="https://lh3.googleusercontent.com/aida/ALJJyrDsedgJfPJs6u-csOcX5c8bikjPgwdpysVZcl4uEDHCUdetqZ2UJgO_SJoLhO8B9D2ekpdxv_4pLM_axnP0yTlxh4j8ZL5czWj4NZxx7BVufUyr-w8jmgRD93nckpqptswfLYdfC8facLaYzxa1fNV7_7ZJD48C4lTm0KQcjrCMyqROB53q9C2BaWNuvRaiUOA0QoVMVS_i3d0DzP-Mx-EdRBzvZ3IfD-SGAz8Fu2F8iEK8Rk-ebHIQjFCi"
+      alt=""
+      aria-hidden="true"
+      onerror="this.style.display='none'"
+      class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none select-none"
+    >
+
+    <div class="relative z-10 min-h-screen px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-xl">
+
+      <!-- ===================================================================== -->
+      <!-- SCREEN 1: First-Time Onboarding (+91 Mobile & Create 4-digit PIN)     -->
+      <!-- ===================================================================== -->
+      <section id="screen-welcome" data-screen="welcome" class="screen-view flex-1 flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-md bg-brown-primary text-on-brown-primary flex items-center justify-center border border-dark-outline-variant">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <span class="font-headline text-title-lg text-dark-on-surface">Pocket</span>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant font-label text-label-sm">
+              Local setup
+            </span>
+          </header>
+
+          <section class="rounded-lg bg-dark-secondary-container/90 p-gutter-lg flex flex-col gap-gutter-sm border border-dark-outline-variant">
+            <span class="font-label text-label-sm text-warm-accent">First-time setup</span>
+            <h1 class="font-display text-display-lg-mobile text-dark-on-surface text-balance">Welcome to Pocket</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Link your Indian mobile number and create a 4-digit PIN to keep your personal expenses private on this device.</p>
+          </section>
+
+          <main>
+            <form id="onboarding-form" class="w-full rounded-lg bg-cream-card text-on-cream-card p-5 flex flex-col gap-4 border border-cream-border" novalidate>
+              <header class="flex flex-col gap-1">
+                <h2 class="font-headline text-title-lg text-on-cream-card">Set up your profile</h2>
+                <p class="font-body text-body-md text-on-cream-muted text-pretty">Stored only on this device. No OTP, internet, or cloud account needed.</p>
+              </header>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Mobile number (+91)</span>
+                <div class="relative flex items-center">
+                  <span class="inline-flex items-center justify-center min-h-[52px] px-3.5 rounded-l-md bg-brown-badge text-on-brown-badge border border-r-0 border-cream-border font-mono text-title-md shrink-0">+91</span>
+                  <input
+                    id="onboarding-phone-input"
+                    type="tel"
+                    inputmode="numeric"
+                    maxlength="10"
+                    autocomplete="tel-national"
+                    placeholder="9876543210"
+                    aria-describedby="onboarding-phone-hint"
+                    class="w-full min-h-[52px] px-4 py-3 rounded-r-md bg-cream-input border border-cream-border font-mono text-body-lg text-on-cream-card tracking-wide placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                  >
+                </div>
+                <span id="onboarding-phone-hint" class="font-body text-body-md text-on-cream-muted">Enter a 10-digit Indian mobile number (starts with 6–9).</span>
+                <span id="onboarding-phone-error" role="alert" class="hidden font-label text-label-sm text-cream-error">Please enter a valid 10-digit Indian mobile number.</span>
+              </label>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Create 4-digit PIN</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-[20px] text-on-cream-muted pointer-events-none">lock</span>
+                  <input
+                    id="onboarding-pin-input"
+                    type="password"
+                    inputmode="numeric"
+                    maxlength="4"
+                    autocomplete="new-password"
+                    placeholder="••••"
+                    class="w-full min-h-[52px] pl-11 pr-12 py-3 rounded-md bg-cream-input border border-cream-border font-mono text-title-lg text-on-cream-card tracking-[0.35em] placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                  >
+                  <button
+                    type="button"
+                    data-toggle-pin="onboarding-pin-input"
+                    aria-label="Show PIN"
+                    class="absolute right-2 inline-flex items-center justify-center w-9 h-9 rounded-full text-on-cream-muted hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown-primary"
+                  >
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="onboarding-pin-error" role="alert" class="hidden font-label text-label-sm text-cream-error">Please enter a 4-digit numeric PIN.</span>
+              </label>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Confirm 4-digit PIN</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-[20px] text-on-cream-muted pointer-events-none">verified_user</span>
+                  <input
+                    id="onboarding-confirm-pin-input"
+                    type="password"
+                    inputmode="numeric"
+                    maxlength="4"
+                    autocomplete="new-password"
+                    placeholder="••••"
+                    class="w-full min-h-[52px] pl-11 pr-12 py-3 rounded-md bg-cream-input border border-cream-border font-mono text-title-lg text-on-cream-card tracking-[0.35em] placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                  >
+                  <button
+                    type="button"
+                    data-toggle-pin="onboarding-confirm-pin-input"
+                    aria-label="Show confirm PIN"
+                    class="absolute right-2 inline-flex items-center justify-center w-9 h-9 rounded-full text-on-cream-muted hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown-primary"
+                  >
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="onboarding-confirm-pin-error" role="alert" class="hidden font-label text-label-sm text-cream-error">PINs do not match. Please re-enter the same 4 digits.</span>
+              </label>
+
+              <button
+                id="onboarding-submit-btn"
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brown-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown-primary active:scale-[0.99] w-full mt-1"
+              >
+                <span>Create PIN &amp; continue</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </form>
+          </main>
+        </div>
+
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <p class="font-label text-label-sm text-dark-on-surface-variant text-center pt-gutter-sm">Made with ❤️ by OM</p>
+        </footer>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SCREEN 2: PIN Lock Screen (Subsequent Launches & Locked State)        -->
+      <!-- ===================================================================== -->
+      <section id="screen-pin-lock" data-screen="pin-lock" class="screen-view hidden flex-1 flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-md bg-brown-primary text-on-brown-primary flex items-center justify-center border border-dark-outline-variant">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <span class="font-headline text-title-lg text-dark-on-surface">Pocket</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px] text-warm-accent" aria-hidden="true">lock</span>
+              <span>Locked</span>
+            </span>
+          </header>
+
+          <section class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile text-dark-on-surface text-balance">Enter your PIN</h1>
+            <p id="lock-phone-summary" class="font-body text-body-md text-dark-on-surface-variant text-pretty">Unlock Pocket for +91 ••••••0000.</p>
+          </section>
+
+          <main class="flex flex-col gap-gutter-md">
+            <form id="pin-lock-form" class="w-full rounded-lg bg-cream-card text-on-cream-card p-5 flex flex-col gap-4 border border-cream-border" novalidate>
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">4-digit PIN</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-[20px] text-on-cream-muted pointer-events-none">lock</span>
+                  <input
+                    id="lock-pin-input"
+                    type="password"
+                    inputmode="numeric"
+                    maxlength="4"
+                    autocomplete="current-password"
+                    placeholder="••••"
+                    aria-describedby="lock-pin-hint"
+                    class="w-full min-h-[52px] pl-11 pr-12 py-3 rounded-md bg-cream-input border border-cream-border font-mono text-mono-lg text-on-cream-card tracking-[0.4em] placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                  >
+                  <button
+                    type="button"
+                    data-toggle-pin="lock-pin-input"
+                    aria-label="Show PIN"
+                    class="absolute right-2 inline-flex items-center justify-center w-9 h-9 rounded-full text-on-cream-muted hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown-primary"
+                  >
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="lock-pin-hint" class="font-body text-body-md text-on-cream-muted">Enter the 4-digit PIN you created on this device.</span>
+                <span id="lock-pin-error" role="alert" class="hidden font-label text-label-sm text-cream-error">Incorrect PIN. Please try again.</span>
+              </label>
+
+              <button
+                id="lock-submit-btn"
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brown-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown-primary active:scale-[0.99] w-full"
+              >
+                <span>Unlock Pocket</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock_open</span>
+              </button>
+            </form>
+
+            <div id="lock-logout-confirm" class="hidden rounded-lg bg-cream-card text-on-cream-card p-4 flex flex-col gap-3 border border-cream-border">
+              <p class="font-headline text-title-md text-on-cream-card">Log out &amp; reset PIN?</p>
+              <p class="font-body text-body-md text-on-cream-muted text-pretty">You will set a new mobile number and PIN. Your saved expense entries and fixed rules will stay safe on this device.</p>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button
+                  id="lock-logout-cancel"
+                  type="button"
+                  class="min-h-[44px] px-4 py-2 rounded-md bg-cream-input border border-cream-border font-headline text-label-md text-on-cream-card hover:bg-cream-hover"
+                >
+                  Cancel
+                </button>
+                <button
+                  id="lock-logout-proceed"
+                  type="button"
+                  class="min-h-[44px] px-4 py-2 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-md hover:bg-brown-primary-hover"
+                >
+                  Log out
+                </button>
+              </div>
+            </div>
+          </main>
+        </div>
+
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <button
+            id="lock-logout-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-cream-card text-on-cream-card border border-cream-border font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent w-full"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+            <span>Switch number / Log out</span>
+          </button>
+          <p class="font-label text-label-sm text-dark-on-surface-variant text-center pt-gutter-sm">Made with ❤️ by OM</p>
+        </footer>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SCREEN 3: Personal Expenses Hub                                       -->
+      <!-- ===================================================================== -->
+      <section id="screen-personal" data-screen="personal" class="screen-view hidden flex-1 flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between gap-2">
+            <span id="hub-phone-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant font-mono text-label-sm">
+              +91 ••••••0000
+            </span>
+            <button
+              id="hub-lock-btn"
+              type="button"
+              aria-label="Lock app"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-card text-on-cream-card border border-cream-border font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+              <span>Lock</span>
+            </button>
+          </header>
+
+          <section class="flex flex-col gap-gutter-sm">
+            <div class="w-12 h-12 rounded-md bg-dark-secondary-container text-warm-accent border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+            </div>
+            <h1 class="font-display text-display-lg-mobile text-dark-on-surface text-balance">What would you like to do?</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Record money coming in or going out, or look at your spending summary.</p>
+          </section>
+
+          <main class="flex flex-col gap-gutter-md">
+            <button
+              type="button"
+              data-nav="add-update"
+              class="w-full rounded-lg bg-cream-card text-on-cream-card p-5 flex items-center gap-4 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+            >
+              <div class="w-12 h-12 rounded-md bg-brown-primary text-on-brown-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_circle</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h2 class="font-headline text-title-md text-on-cream-card">Add an update</h2>
+                <p class="font-body text-body-md text-on-cream-muted text-pretty">Log money received, money spent, or a fixed expense</p>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-cream-muted shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <button
+              type="button"
+              data-nav="track-expenses"
+              class="w-full rounded-lg bg-cream-card text-on-cream-card p-5 flex items-center gap-4 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+            >
+              <div class="w-12 h-12 rounded-md bg-brown-badge text-on-brown-badge flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">receipt_long</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h2 class="font-headline text-title-md text-on-cream-card">Track expenses</h2>
+                <p class="font-body text-body-md text-on-cream-muted text-pretty">See totals and your date-wise list of entries</p>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-cream-muted shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <div id="hub-logout-confirm" class="hidden rounded-lg bg-cream-card text-on-cream-card p-4 flex flex-col gap-3 border border-cream-border">
+              <p class="font-headline text-title-md text-on-cream-card">Log out &amp; change PIN?</p>
+              <p class="font-body text-body-md text-on-cream-muted text-pretty">This clears your current PIN profile so you can register a new mobile number and PIN. Your expenses remain untouched.</p>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button
+                  id="hub-logout-cancel"
+                  type="button"
+                  class="min-h-[44px] px-4 py-2 rounded-md bg-cream-input border border-cream-border font-headline text-label-md text-on-cream-card hover:bg-cream-hover"
+                >
+                  Cancel
+                </button>
+                <button
+                  id="hub-logout-proceed"
+                  type="button"
+                  class="min-h-[44px] px-4 py-2 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-md hover:bg-brown-primary-hover"
+                >
+                  Log out
+                </button>
+              </div>
+            </div>
+          </main>
+        </div>
+
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button
+              id="footer-lock-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 rounded-md bg-cream-card text-on-cream-card border border-cream-border font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent w-full"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+              <span>Lock</span>
+            </button>
+            <button
+              id="hub-logout-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 rounded-md bg-cream-card text-on-cream-card border border-cream-border font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent w-full"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+              <span>Log out</span>
+            </button>
+          </div>
+          <p class="font-label text-label-sm text-dark-on-surface-variant text-center pt-gutter-sm">Made with ❤️ by OM</p>
+        </footer>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SCREEN 4: Add an Update (Date & Type)                                 -->
+      <!-- ===================================================================== -->
+      <section id="screen-add-update" data-screen="add-update" class="screen-view hidden flex-1 flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between">
+            <button
+              type="button"
+              data-nav="personal"
+              aria-label="Go back to Personal Expenses"
+              class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-cream-card text-on-cream-card border border-cream-border transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant font-label text-label-sm">
+              Add an update
+            </span>
+          </header>
+
+          <section class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile text-dark-on-surface text-balance">Which date is this for?</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Defaults to today, or pick another day below.</p>
+          </section>
+
+          <main class="flex flex-col gap-gutter-lg">
+            <article class="w-full rounded-lg bg-cream-card text-on-cream-card p-5 flex flex-col gap-3 border border-cream-border">
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Update date</span>
+                <input
+                  id="update-date-input"
+                  type="date"
+                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-body text-body-lg text-on-cream-card focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                >
+                <span id="date-hint" class="font-body text-body-md text-on-cream-muted">Selected: Today</span>
+              </label>
+            </article>
+
+            <section class="flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-dark-on-surface">What kind of update?</h2>
+
+              <button
+                type="button"
+                data-nav="money-received"
+                class="w-full rounded-lg bg-cream-card text-on-cream-card p-5 flex items-center gap-4 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+              >
+                <div class="w-12 h-12 rounded-md bg-brown-badge text-on-brown-badge flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">south_west</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-headline text-title-md text-on-cream-card">Money received</h3>
+                  <p class="font-body text-body-md text-on-cream-muted text-pretty">Income, allowance, or money given to you</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-on-cream-muted shrink-0" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <button
+                type="button"
+                data-nav="money-spent"
+                class="w-full rounded-lg bg-cream-card text-on-cream-card p-5 flex items-center gap-4 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+              >
+                <div class="w-12 h-12 rounded-md bg-brown-primary text-on-brown-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">north_east</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-headline text-title-md text-on-cream-card">Money spent</h3>
+                  <p class="font-body text-body-md text-on-cream-muted text-pretty">Pick a category and record an expense</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-on-cream-muted shrink-0" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <button
+                type="button"
+                data-nav="fixed-expense"
+                class="w-full rounded-lg bg-cream-card text-on-cream-card p-5 flex items-center gap-4 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+              >
+                <div class="w-12 h-12 rounded-md bg-brown-badge text-on-brown-badge flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">event_repeat</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-headline text-title-md text-on-cream-card">Fixed expense</h3>
+                  <p class="font-body text-body-md text-on-cream-muted text-pretty">Set up your own daily or monthly expense rule</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-on-cream-muted shrink-0" aria-hidden="true">chevron_right</span>
+              </button>
+            </section>
+          </main>
+        </div>
+
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <button
+            type="button"
+            data-nav="personal"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-cream-card text-on-cream-card border border-cream-border font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent w-full"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            <span>Go back</span>
+          </button>
+          <p class="font-label text-label-sm text-dark-on-surface-variant text-center pt-gutter-sm">Made with ❤️ by OM</p>
+        </footer>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SCREEN 5: Money Received                                              -->
+      <!-- ===================================================================== -->
+      <section id="screen-money-received" data-screen="money-received" class="screen-view hidden flex-1 flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between">
+            <button
+              type="button"
+              data-nav="add-update"
+              aria-label="Go back to date and update type"
+              class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-cream-card text-on-cream-card border border-cream-border transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <span id="received-date-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant font-label text-label-sm">
+              Today
+            </span>
+          </header>
+
+          <section class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile text-dark-on-surface text-balance">Money received</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Record who gave you money or where it came from.</p>
+          </section>
+
+          <main class="flex flex-col gap-gutter-md">
+            <div id="received-saved-banner" class="hidden rounded-lg bg-cream-card text-on-cream-card p-4 flex flex-col gap-2 border border-cream-border">
+              <div class="flex items-center gap-2 text-brown-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                <span class="font-headline text-title-md text-on-cream-card">Saved in this browser</span>
+              </div>
+              <p id="received-saved-summary" class="font-body text-body-md text-on-cream-muted">Received total for this date: ₹0.00</p>
+              <p class="font-label text-label-sm text-on-cream-muted">Entries are saved only in this browser on this device, not in an online account.</p>
+              <div class="flex items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  data-nav="track-expenses"
+                  class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-md hover:bg-brown-primary-hover transition-colors duration-state-change ease-state-change"
+                >
+                  <span>View in Track expenses</span>
+                </button>
+              </div>
+            </div>
+
+            <form id="received-form" class="rounded-lg bg-cream-card text-on-cream-card p-5 flex flex-col gap-4 border border-cream-border" novalidate>
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Who gave it or where it came from (required)</span>
+                <input
+                  id="received-source-input"
+                  type="text"
+                  required
+                  placeholder="e.g., Mom, Part-time job, Refund"
+                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-body text-body-lg text-on-cream-card placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                >
+                <span id="received-source-error" role="alert" class="hidden font-label text-label-sm text-cream-error">Please enter who gave it or where it came from.</span>
+              </label>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Amount received (required)</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="absolute left-4 font-mono text-title-lg text-on-cream-muted pointer-events-none">₹</span>
+                  <input
+                    id="received-amount-input"
+                    type="number"
+                    inputmode="decimal"
+                    min="0.01"
+                    step="0.01"
+                    required
+                    placeholder="0.00"
+                    class="w-full min-h-[52px] pl-10 pr-4 py-3 rounded-md bg-cream-input border border-cream-border font-mono text-title-lg text-on-cream-card tabular-nums placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                  >
+                </div>
+                <span id="received-amount-error" role="alert" class="hidden font-label text-label-sm text-cream-error">Please enter an amount greater than 0.</span>
+              </label>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Comment (optional)</span>
+                <input
+                  id="received-comment-input"
+                  type="text"
+                  placeholder="Add a short note if you want"
+                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-body text-body-lg text-on-cream-card placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                >
+              </label>
+
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brown-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown-primary active:scale-[0.99] w-full"
+              >
+                <span>Save received money</span>
+              </button>
+            </form>
+          </main>
+        </div>
+
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <button
+            type="button"
+            data-nav="add-update"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-cream-card text-on-cream-card border border-cream-border font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent w-full"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            <span>Go back</span>
+          </button>
+          <p class="font-label text-label-sm text-dark-on-surface-variant text-center pt-gutter-sm">Made with ❤️ by OM</p>
+        </footer>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SCREEN 6: Money Spent                                                 -->
+      <!-- ===================================================================== -->
+      <section id="screen-money-spent" data-screen="money-spent" class="screen-view hidden flex-1 flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between">
+            <button
+              type="button"
+              data-nav="add-update"
+              aria-label="Go back to date and update type"
+              class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-cream-card text-on-cream-card border border-cream-border transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <span id="spent-date-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant font-label text-label-sm">
+              Today
+            </span>
+          </header>
+
+          <section class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile text-dark-on-surface text-balance">Money spent</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">First pick a category, then enter the amount.</p>
+          </section>
+
+          <main class="flex flex-col gap-gutter-md">
+            <div id="spent-saved-banner" class="hidden rounded-lg bg-cream-card text-on-cream-card p-4 flex flex-col gap-2 border border-cream-border">
+              <div class="flex items-center gap-2 text-brown-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                <span class="font-headline text-title-md text-on-cream-card">Saved in this browser</span>
+              </div>
+              <p id="spent-saved-summary" class="font-body text-body-md text-on-cream-muted">Spent total for this date: ₹0.00</p>
+              <p class="font-label text-label-sm text-on-cream-muted">Entries are saved only in this browser on this device, not in an online account.</p>
+              <div class="flex items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  data-nav="track-expenses"
+                  class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-md hover:bg-brown-primary-hover transition-colors duration-state-change ease-state-change"
+                >
+                  <span>View in Track expenses</span>
+                </button>
+              </div>
+            </div>
+
+            <section class="flex flex-col gap-gutter-sm">
+              <h2 class="font-label text-label-md text-dark-on-surface">1. Choose a category</h2>
+              <div id="category-list" class="grid grid-cols-1 gap-gutter-sm">
+                <button type="button" data-category="Food, drinks, and cafés" class="cat-btn w-full min-h-[52px] rounded-md bg-cream-card p-4 flex items-center gap-3 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent">
+                  <span class="material-symbols-outlined text-[20px] text-brown-primary shrink-0" aria-hidden="true">local_cafe</span>
+                  <span class="font-body text-body-md text-on-cream-card flex-1">Food, drinks, and cafés</span>
+                </button>
+                <button type="button" data-category="Transport and vehicle expenses, including petrol" class="cat-btn w-full min-h-[52px] rounded-md bg-cream-card p-4 flex items-center gap-3 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent">
+                  <span class="material-symbols-outlined text-[20px] text-brown-primary shrink-0" aria-hidden="true">directions_car</span>
+                  <span class="font-body text-body-md text-on-cream-card flex-1">Transport and vehicle expenses, including petrol</span>
+                </button>
+                <button type="button" data-category="Groceries" class="cat-btn w-full min-h-[52px] rounded-md bg-cream-card p-4 flex items-center gap-3 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent">
+                  <span class="material-symbols-outlined text-[20px] text-brown-primary shrink-0" aria-hidden="true">shopping_basket</span>
+                  <span class="font-body text-body-md text-on-cream-card flex-1">Groceries</span>
+                </button>
+                <button type="button" data-category="Medicine" class="cat-btn w-full min-h-[52px] rounded-md bg-cream-card p-4 flex items-center gap-3 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent">
+                  <span class="material-symbols-outlined text-[20px] text-brown-primary shrink-0" aria-hidden="true">medication</span>
+                  <span class="font-body text-body-md text-on-cream-card flex-1">Medicine</span>
+                </button>
+                <button type="button" data-category="Fees and rent" class="cat-btn w-full min-h-[52px] rounded-md bg-cream-card p-4 flex items-center gap-3 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent">
+                  <span class="material-symbols-outlined text-[20px] text-brown-primary shrink-0" aria-hidden="true">receipt</span>
+                  <span class="font-body text-body-md text-on-cream-card flex-1">Fees and rent</span>
+                </button>
+                <button type="button" data-category="Clothes shopping" class="cat-btn w-full min-h-[52px] rounded-md bg-cream-card p-4 flex items-center gap-3 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent">
+                  <span class="material-symbols-outlined text-[20px] text-brown-primary shrink-0" aria-hidden="true">checkroom</span>
+                  <span class="font-body text-body-md text-on-cream-card flex-1">Clothes shopping</span>
+                </button>
+                <button type="button" data-category="Study materials" class="cat-btn w-full min-h-[52px] rounded-md bg-cream-card p-4 flex items-center gap-3 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent">
+                  <span class="material-symbols-outlined text-[20px] text-brown-primary shrink-0" aria-hidden="true">menu_book</span>
+                  <span class="font-body text-body-md text-on-cream-card flex-1">Study materials</span>
+                </button>
+                <button type="button" data-category="Other" class="cat-btn w-full min-h-[52px] rounded-md bg-cream-card p-4 flex items-center gap-3 border border-cream-border text-left transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent">
+                  <span class="material-symbols-outlined text-[20px] text-brown-primary shrink-0" aria-hidden="true">more_horiz</span>
+                  <span class="font-body text-body-md text-on-cream-card flex-1">Other</span>
+                </button>
+              </div>
+              <span id="cat-error" role="alert" class="hidden font-label text-label-sm text-dark-error">Please select a category above.</span>
+            </section>
+
+            <form id="spent-form" class="hidden rounded-lg bg-cream-card text-on-cream-card p-5 flex flex-col gap-4 border border-cream-border" novalidate>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-brown-primary shrink-0">2. Enter details</span>
+                <span id="chosen-cat-label" class="font-label text-label-sm text-on-cream-muted text-right truncate"></span>
+              </div>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Amount spent (required)</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="absolute left-4 font-mono text-title-lg text-on-cream-muted pointer-events-none">₹</span>
+                  <input
+                    id="spent-amount-input"
+                    type="number"
+                    inputmode="decimal"
+                    min="0.01"
+                    step="0.01"
+                    required
+                    placeholder="0.00"
+                    class="w-full min-h-[52px] pl-10 pr-4 py-3 rounded-md bg-cream-input border border-cream-border font-mono text-title-lg text-on-cream-card tabular-nums placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                  >
+                </div>
+                <span id="spent-amount-error" role="alert" class="hidden font-label text-label-sm text-cream-error">Please enter an amount greater than 0.</span>
+              </label>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Comment (optional)</span>
+                <input
+                  id="spent-comment-input"
+                  type="text"
+                  placeholder="Add a short note if you want"
+                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-body text-body-lg text-on-cream-card placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                >
+              </label>
+
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brown-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown-primary active:scale-[0.99] w-full"
+              >
+                <span>Save spent money</span>
+              </button>
+            </form>
+          </main>
+        </div>
+
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <button
+            type="button"
+            data-nav="add-update"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-cream-card text-on-cream-card border border-cream-border font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent w-full"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            <span>Go back</span>
+          </button>
+          <p class="font-label text-label-sm text-dark-on-surface-variant text-center pt-gutter-sm">Made with ❤️ by OM</p>
+        </footer>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SCREEN 7: Fixed Expense Rules                                         -->
+      <!-- ===================================================================== -->
+      <section id="screen-fixed-expense" data-screen="fixed-expense" class="screen-view hidden flex-1 flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between">
+            <button
+              type="button"
+              data-nav="add-update"
+              aria-label="Go back to date and update type"
+              class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-cream-card text-on-cream-card border border-cream-border transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant font-label text-label-sm">
+              Fixed expense
+            </span>
+          </header>
+
+          <section class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile text-dark-on-surface text-balance">Fixed expense rules</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Create your own daily or monthly expense rule. On each scheduled date, a separate expense record is added automatically.</p>
+          </section>
+
+          <aside class="rounded-lg bg-cream-card text-on-cream-card p-4 flex items-start gap-3 border border-cream-border">
+            <span class="material-symbols-outlined text-[20px] text-brown-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p class="font-body text-body-md text-on-cream-card text-pretty">
+              These are expense records inside Pocket only. The app does not actually take money from a bank account.
+            </p>
+          </aside>
+
+          <main class="flex flex-col gap-gutter-lg">
+            <div id="fixed-saved-banner" class="hidden rounded-lg bg-cream-card text-on-cream-card p-4 flex flex-col gap-2 border border-cream-border">
+              <div class="flex items-center gap-2 text-brown-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                <span class="font-headline text-title-md text-on-cream-card">Rule saved in this browser</span>
+              </div>
+              <p class="font-body text-body-md text-on-cream-muted">Scheduled records up to today will appear in Track expenses. Rules are saved only in this browser on this device.</p>
+              <div class="flex items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  data-nav="track-expenses"
+                  class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-md hover:bg-brown-primary-hover transition-colors duration-state-change ease-state-change"
+                >
+                  <span>View in Track expenses</span>
+                </button>
+              </div>
+            </div>
+
+            <form id="fixed-form" class="rounded-lg bg-cream-card text-on-cream-card p-5 flex flex-col gap-4 border border-cream-border" novalidate>
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Expense name (required)</span>
+                <input
+                  id="rule-name"
+                  type="text"
+                  required
+                  placeholder="Enter expense name"
+                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-body text-body-lg text-on-cream-card placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                >
+              </label>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Amount (required)</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="absolute left-4 font-mono text-title-lg text-on-cream-muted pointer-events-none">₹</span>
+                  <input
+                    id="rule-amount"
+                    type="number"
+                    inputmode="decimal"
+                    min="0.01"
+                    step="0.01"
+                    required
+                    placeholder="0.00"
+                    class="w-full min-h-[52px] pl-10 pr-4 py-3 rounded-md bg-cream-input border border-cream-border font-mono text-title-lg text-on-cream-card tabular-nums placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                  >
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Category (required)</span>
+                <select
+                  id="rule-category"
+                  required
+                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-body text-body-md text-on-cream-card focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                >
+                  <option value="" selected disabled>Choose a category</option>
+                  <option value="Food, drinks, and cafés">Food, drinks, and cafés</option>
+                  <option value="Transport and vehicle expenses, including petrol">Transport and vehicle expenses, including petrol</option>
+                  <option value="Groceries">Groceries</option>
+                  <option value="Medicine">Medicine</option>
+                  <option value="Fees and rent">Fees and rent</option>
+                  <option value="Clothes shopping">Clothes shopping</option>
+                  <option value="Study materials">Study materials</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-on-cream-card">Frequency (required)</span>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <button type="button" data-freq="daily" class="freq-btn min-h-[48px] px-4 py-2 rounded-md bg-cream-input border border-cream-border font-headline text-label-lg text-on-cream-card transition-colors duration-state-change ease-state-change">
+                    Daily
+                  </button>
+                  <button type="button" data-freq="monthly" class="freq-btn min-h-[48px] px-4 py-2 rounded-md bg-cream-input border border-cream-border font-headline text-label-lg text-on-cream-card transition-colors duration-state-change ease-state-change">
+                    Monthly
+                  </button>
+                </div>
+              </div>
+
+              <label id="day-of-month-wrap" class="hidden flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Day of the month (1–31)</span>
+                <input
+                  id="rule-day"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="31"
+                  placeholder="Enter day (e.g. 1 or 15)"
+                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-mono text-body-lg text-on-cream-card tabular-nums placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                >
+              </label>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">Start date (required)</span>
+                <input
+                  id="rule-start"
+                  type="date"
+                  required
+                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-body text-body-lg text-on-cream-card focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                >
+              </label>
+
+              <label class="flex flex-col gap-2 w-full">
+                <span class="font-label text-label-md text-on-cream-card">End date (optional)</span>
+                <input
+                  id="rule-end"
+                  type="date"
+                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-body text-body-lg text-on-cream-card focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                >
+              </label>
+
+              <span id="fixed-form-error" role="alert" class="hidden font-label text-label-sm text-cream-error">Please fill in all required fields.</span>
+
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brown-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown-primary active:scale-[0.99] w-full"
+              >
+                <span>Add fixed expense rule</span>
+              </button>
+            </form>
+
+            <section class="flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-dark-on-surface">Your fixed expense rules</h2>
+              <div id="rules-list" class="flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-dark-on-surface-variant">No fixed expense rules added yet.</p>
+              </div>
+            </section>
+          </main>
+        </div>
+
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <button
+            type="button"
+            data-nav="add-update"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-cream-card text-on-cream-card border border-cream-border font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent w-full"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            <span>Go back</span>
+          </button>
+          <p class="font-label text-label-sm text-dark-on-surface-variant text-center pt-gutter-sm">Made with ❤️ by OM</p>
+        </footer>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SCREEN 8: Track Expenses                                              -->
+      <!-- ===================================================================== -->
+      <section id="screen-track-expenses" data-screen="track-expenses" class="screen-view hidden flex-1 flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between">
+            <button
+              type="button"
+              data-nav="personal"
+              aria-label="Go back to Personal Expenses"
+              class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-cream-card text-on-cream-card border border-cream-border transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant font-label text-label-sm">
+              Track expenses
+            </span>
+          </header>
+
+          <section class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile text-dark-on-surface text-balance">Your expense summary</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Choose any date range up to the last 6 months.</p>
+          </section>
+
+          <main class="flex flex-col gap-gutter-lg">
+            <article class="w-full rounded-lg bg-cream-card text-on-cream-card p-4 flex flex-col gap-3 border border-cream-border">
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-cream-muted">From</span>
+                  <input
+                    id="range-from"
+                    type="date"
+                    class="w-full min-h-[44px] px-3 py-2 rounded-md bg-cream-input border border-cream-border font-body text-body-md text-on-cream-card focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                  >
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-cream-muted">To</span>
+                  <input
+                    id="range-to"
+                    type="date"
+                    class="w-full min-h-[44px] px-3 py-2 rounded-md bg-cream-input border border-cream-border font-body text-body-md text-on-cream-card focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20"
+                  >
+                </label>
+              </div>
+              <span id="range-hint" class="font-label text-label-sm text-on-cream-muted">Showing first day of this month through today</span>
+            </article>
+
+            <section class="grid grid-cols-2 gap-gutter-md items-stretch">
+              <article class="h-full rounded-lg bg-cream-card text-on-cream-card p-4 flex flex-col gap-1 border border-cream-border">
+                <span class="font-label text-label-sm text-brown-primary">Total received</span>
+                <p id="total-received" class="font-headline text-headline-md text-on-cream-card tabular-nums">₹0.00</p>
+              </article>
+              <article class="h-full rounded-lg bg-cream-card text-on-cream-card p-4 flex flex-col gap-1 border border-cream-border">
+                <span class="font-label text-label-sm text-on-cream-muted">Total spent</span>
+                <p id="total-spent" class="font-headline text-headline-md text-on-cream-card tabular-nums">₹0.00</p>
+              </article>
+            </section>
+
+            <section class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-dark-on-surface">Date-wise entries</h2>
+                <button
+                  type="button"
+                  data-nav="add-update"
+                  class="font-label text-label-md text-warm-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent rounded px-1"
+                >
+                  + Add update
+                </button>
+              </div>
+              <div id="entries-list" class="flex flex-col gap-gutter-sm"></div>
+              <p class="font-label text-label-sm text-dark-on-surface-variant text-pretty">Entries are saved only in this browser on this device, not in an online account.</p>
+            </section>
+          </main>
+        </div>
+
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <button
+            type="button"
+            data-nav="personal"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-cream-card text-on-cream-card border border-cream-border font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent w-full"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            <span>Go back</span>
+          </button>
+          <p class="font-label text-label-sm text-dark-on-surface-variant text-center pt-gutter-sm">Made with ❤️ by OM</p>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="./app.js?v=5"></script>
+</body>
+</html>

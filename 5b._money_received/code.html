@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Money Received — Pocket</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E3B887',
+        'cream-card': '#FAF4EC',
+        'on-cream-card': '#1E1610',
+        'on-cream-muted': '#574538',
+        'cream-input': '#FFFDF9',
+        'cream-border': '#DFD1BF',
+        'cream-hover': '#EFE5D8',
+        'brown-badge': '#EFE1CE',
+        'on-brown-badge': '#4A2C16',
+        'brown-primary': '#6B3E20',
+        'on-brown-primary': '#FAF4EC',
+        'brown-primary-hover': '#542F17',
+        'cream-error': '#A62626',
+        'warm-accent': '#E3B887',
+        'light-primary': '#6B3E20',
+        'light-on-primary': '#FAF4EC',
+        'light-primary-container': '#542F17',
+        'light-on-primary-container': '#FAF4EC',
+        'light-secondary': '#574538',
+        'light-on-secondary': '#FAF4EC',
+        'light-secondary-container': '#EFE1CE',
+        'light-on-secondary-container': '#4A2C16',
+        'light-tertiary': '#8C4A27',
+        'light-on-tertiary': '#FAF4EC',
+        'light-tertiary-container': '#F5DEC9',
+        'light-on-tertiary-container': '#3B1C0A',
+        'light-error': '#A62626',
+        'light-on-error': '#FAF4EC',
+        'light-error-container': '#FCE4E4',
+        'light-on-error-container': '#5C1111',
+        'light-background': '#FAF4EC',
+        'light-on-background': '#1E1610',
+        'light-surface': '#FAF4EC',
+        'light-surface-container-lowest': '#FFFDF9',
+        'light-surface-container-low': '#F3EBE0',
+        'light-surface-container': '#ECE2D5',
+        'light-surface-container-high': '#E4D8C8',
+        'light-surface-container-highest': '#DDD0BE',
+        'light-on-surface': '#1E1610',
+        'light-surface-variant': '#EFE1CE',
+        'light-on-surface-variant': '#574538',
+        'light-outline': '#7D6857',
+        'light-outline-variant': '#DFD1BF',
+        'dark-primary': '#7A4928',
+        'dark-on-primary': '#FAF4EC',
+        'dark-primary-container': '#5C341A',
+        'dark-on-primary-container': '#FAF4EC',
+        'dark-secondary': '#C8B6A2',
+        'dark-on-secondary': '#1E1610',
+        'dark-secondary-container': '#362519',
+        'dark-on-secondary-container': '#F5E6D3',
+        'dark-tertiary': '#E3B887',
+        'dark-on-tertiary': '#2B1A0D',
+        'dark-tertiary-container': '#4A301D',
+        'dark-on-tertiary-container': '#F5E6D3',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0A06',
+        'dark-error-container': '#6B1D17',
+        'dark-on-error-container': '#FADAD6',
+        'dark-background': '#141210',
+        'dark-on-background': '#F6EFE6',
+        'dark-surface': '#141210',
+        'dark-surface-container-lowest': '#1C1815',
+        'dark-surface-container-low': '#241E1A',
+        'dark-surface-container': '#2D251F',
+        'dark-surface-container-high': '#362C25',
+        'dark-surface-container-highest': '#40342C',
+        'dark-on-surface': '#F6EFE6',
+        'dark-surface-variant': '#362519',
+        'dark-on-surface-variant': '#D6C8B8',
+        'dark-outline': '#9C8B7A',
+        'dark-outline-variant': '#4A382B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] w-full max-w-[390px] mx-auto bg-dark-surface overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsedgJfPJs6u-csOcX5c8bikjPgwdpysVZcl4uEDHCUdetqZ2UJgO_SJoLhO8B9D2ekpdxv_4pLM_axnP0yTlxh4j8ZL5czWj4NZxx7BVufUyr-w8jmgRD93nckpqptswfLYdfC8facLaYzxa1fNV7_7ZJD48C4lTm0KQcjrCMyqROB53q9C2BaWNuvRaiUOA0QoVMVS_i3d0DzP-Mx-EdRBzvZ3IfD-SGAz8Fu2F8iEK8Rk-ebHIQjFCi" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none select-none">
+    <div class="relative z-10 min-h-[884px] px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+      <div class="flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between">
+          <!-- COMPONENT: button-icon -->
+          <a href="../personal-add-date/AddUpdateDate.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back to date and update type" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-cream-card text-on-cream-card border border-cream-border transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <span id="date-badge" data-design-text-token="label-sm" class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant font-label text-label-sm">
+            Today
+          </span>
+        </header>
+
+        <section class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance">Money received</h1>
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">Record who gave you money or where it came from.</p>
+        </section>
+
+        <main class="flex flex-col gap-gutter-md">
+          <div id="saved-banner" class="hidden rounded-lg bg-cream-card text-on-cream-card p-4 flex flex-col gap-2 border border-cream-border">
+            <div class="flex items-center gap-2 text-brown-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-cream-card">Saved to your prototype</span>
+            </div>
+            <p id="saved-summary" data-design-text-token="body-md" class="font-body text-body-md text-on-cream-muted">Received total for this date: $0.00</p>
+            <div class="flex items-center gap-2 pt-1">
+              <a href="../personal-track-expenses/TrackExpenses.html" class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-md">
+                <span data-design-text-token="label-md">View in Track expenses</span>
+              </a>
+            </div>
+          </div>
+
+          <form id="received-form" class="rounded-lg bg-cream-card text-on-cream-card p-5 flex flex-col gap-4 border border-cream-border" novalidate>
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2 w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-card">Who gave it or where it came from</span>
+              <input id="source-input" type="text" placeholder="e.g., Mom, Part-time job, Refund" class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-body text-body-lg text-on-cream-card placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20">
+            </label>
+
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2 w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-card">Amount received (required)</span>
+              <input id="amount-input" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="0.00" class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-mono text-title-lg text-on-cream-card tabular-nums placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20">
+              <span id="amount-error" role="alert" data-design-text-token="label-sm" class="hidden font-label text-label-sm text-cream-error">Please enter an amount greater than 0.</span>
+            </label>
+
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2 w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-card">Comment (optional)</span>
+              <input id="comment-input" type="text" placeholder="Add a short note if you want" class="w-full min-h-[52px] px-4 py-3 rounded-md bg-cream-input border border-cream-border font-body text-body-lg text-on-cream-card placeholder:text-on-cream-muted focus:border-brown-primary focus:outline-none focus:ring-2 focus:ring-brown-primary/20">
+            </label>
+
+            <!-- COMPONENT: button-primary -->
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-md bg-brown-primary text-on-brown-primary font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brown-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown-primary active:scale-[0.99] w-full">
+              <span data-design-text-token="label-lg">Save received money</span>
+            </button>
+          </form>
+        </main>
+      </div>
+
+      <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../personal-add-date/AddUpdateDate.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-cream-card text-on-cream-card border border-cream-border font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cream-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent w-full">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Go back</span>
+        </a>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant text-center pt-gutter-sm">Made with ❤️ by OM</p>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function toISODate(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      var today = toISODate(new Date());
+      var selectedDate = today;
+      try {
+        selectedDate = sessionStorage.getItem('pocket_personal_date') || today;
+      } catch (e) {}
+
+      var dateBadge = document.getElementById('date-badge');
+      dateBadge.textContent = selectedDate === today ? 'Today (' + selectedDate + ')' : selectedDate;
+
+      var form = document.getElementById('received-form');
+      var sourceInput = document.getElementById('source-input');
+      var amountInput = document.getElementById('amount-input');
+      var commentInput = document.getElementById('comment-input');
+      var amountError = document.getElementById('amount-error');
+      var savedBanner = document.getElementById('saved-banner');
+      var savedSummary = document.getElementById('saved-summary');
+
+      function readEntries() {
+        try {
+          var raw = localStorage.getItem('pocket_personal_entries');
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function writeEntries(list) {
+        try {
+          localStorage.setItem('pocket_personal_entries', JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var amt = parseFloat(amountInput.value);
+        if (isNaN(amt) || amt <= 0) {
+          amountError.classList.remove('hidden');
+          amountInput.focus();
+          return;
+        }
+        amountError.classList.add('hidden');
+
+        var source = (sourceInput.value || '').trim() || 'Money received';
+        var comment = (commentInput.value || '').trim();
+
+        var entries = readEntries();
+        entries.push({
+          id: 'rec_' + Date.now(),
+          type: 'received',
+          date: selectedDate,
+          title: source,
+          amount: amt,
+          comment: comment
+        });
+        writeEntries(entries);
+
+        var dateTotal = 0;
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].type === 'received' && entries[i].date === selectedDate) {
+            dateTotal += Number(entries[i].amount) || 0;
+          }
+        }
+
+        savedSummary.textContent = 'Received total for ' + selectedDate + ': $' + dateTotal.toFixed(2);
+        savedBanner.classList.remove('hidden');
+        sourceInput.value = '';
+        amountInput.value = '';
+        commentInput.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,43 @@
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Subtle fallback receipt, coin, and banknote line-art matching the charcoal & warm-brown palette */
+.pocket-bg-pattern {
+  background-color: #141210;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23E3B887' stroke-width='1.2' stroke-opacity='0.09'%3E%3Crect x='20' y='18' width='38' height='52' rx='4' transform='rotate(-8 39 44)'/%3E%3Cpath d='M28 32h22M28 41h16M28 50h20' transform='rotate(-8 39 44)'/%3E%3Ccircle cx='126' cy='46' r='16'/%3E%3Ccircle cx='126' cy='46' r='11'/%3E%3Cpath d='M121 41h10M121 45h10M124 41c3 0 4 2 4 4s-2 3-7 3l7 5'/%3E%3Crect x='84' y='108' width='62' height='34' rx='5' transform='rotate(10 115 125)'/%3E%3Ccircle cx='115' cy='125' r='7' transform='rotate(10 115 125)'/%3E%3Cpath d='M24 114l8-5 8 5 8-5 8 5v36l-8 4-8-4-8 4-8-4z' transform='rotate(-5 40 130)'/%3E%3Cpath d='M31 124h18M31 132h12' transform='rotate(-5 40 130)'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+@keyframes pocketSurfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-view:not(.hidden) {
+  animation: pocketSurfaceEnter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-view:not(.hidden) {
+    animation: none;
+  }
+}
