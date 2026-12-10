@@ -7,6 +7,7 @@
     'money-received',
     'money-spent',
     'fixed-expense',
+    'delete-expense',
     'track-expenses'
   ];
 
@@ -89,7 +90,8 @@
     entries: readEntries(),
     fixedRules: readFixedRules(),
     selectedCategory: '',
-    selectedFreq: ''
+    selectedFreq: '',
+    selectedDeleteExpenseId: null
   };
 
   function maskIndianMobile(mobile) {
@@ -374,6 +376,20 @@
       renderFixedRules();
     }
 
+    if (screenName === 'delete-expense') {
+      state.selectedDeleteExpenseId = null;
+      var delSuccess = document.getElementById('delete-success-banner');
+      if (delSuccess) delSuccess.classList.add('hidden');
+      var delError = document.getElementById('delete-error-banner');
+      if (delError) delError.classList.add('hidden');
+      var delDialog = document.getElementById('delete-confirm-dialog');
+      if (delDialog) delDialog.classList.add('hidden');
+      if (deleteDateInput) {
+        deleteDateInput.value = state.selectedDate || getTodayISO();
+      }
+      renderDeleteExpenses();
+    }
+
     if (screenName === 'track-expenses') {
       renderTrackExpenses();
     }
@@ -446,7 +462,8 @@
     if (
       dest === 'money-received' ||
       dest === 'money-spent' ||
-      dest === 'fixed-expense'
+      dest === 'fixed-expense' ||
+      dest === 'delete-expense'
     ) {
       saveSelectedDate();
     }
@@ -1184,6 +1201,248 @@
     });
   }
 
+  // ---------------------------------------------------------------------------
+  // Screen 9: Delete Expense
+  // ---------------------------------------------------------------------------
+  var deleteDateInput = document.getElementById('delete-date-input');
+  var deleteDateHint = document.getElementById('delete-date-hint');
+  var deleteExpensesListEl = document.getElementById('delete-expenses-list');
+  var deleteSuccessBanner = document.getElementById('delete-success-banner');
+  var deleteSuccessSummary = document.getElementById('delete-success-summary');
+  var deleteErrorBanner = document.getElementById('delete-error-banner');
+  var deleteErrorSummary = document.getElementById('delete-error-summary');
+  var deleteConfirmDialog = document.getElementById('delete-confirm-dialog');
+  var deleteDialogCat = document.getElementById('delete-dialog-cat');
+  var deleteDialogAmt = document.getElementById('delete-dialog-amt');
+  var cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+  var confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+  var CATEGORY_ICONS = {
+    'Food, drinks, and cafés': 'local_cafe',
+    'Transport and vehicle expenses, including petrol': 'directions_car',
+    'Groceries': 'shopping_basket',
+    'Medicine': 'medication',
+    'Fees and rent': 'receipt',
+    'Clothes shopping': 'checkroom',
+    'Study materials': 'menu_book',
+    'Other': 'more_horiz'
+  };
+
+  function openDeleteDialog(entry) {
+    if (!deleteConfirmDialog || !entry) return;
+    state.selectedDeleteExpenseId = entry.id;
+    if (deleteDialogCat) deleteDialogCat.textContent = entry.title;
+    if (deleteDialogAmt) deleteDialogAmt.textContent = formatINR(entry.amount);
+    deleteConfirmDialog.classList.remove('hidden');
+  }
+
+  function closeDeleteDialog() {
+    if (deleteConfirmDialog) deleteConfirmDialog.classList.add('hidden');
+    state.selectedDeleteExpenseId = null;
+    renderDeleteExpenses();
+  }
+
+  function renderDeleteExpenses() {
+    if (!deleteDateInput || !deleteExpensesListEl) return;
+    var todayStr = getTodayISO();
+    var targetDate = deleteDateInput.value || state.selectedDate || todayStr;
+    deleteDateInput.value = targetDate;
+
+    if (deleteDateHint) {
+      deleteDateHint.textContent =
+        targetDate === todayStr
+          ? 'Showing expenses for today (' + targetDate + ')'
+          : 'Showing expenses for ' + targetDate;
+    }
+
+    var all = readEntries();
+    state.entries = all;
+    var matches = [];
+    for (var i = 0; i < all.length; i++) {
+      var item = all[i];
+      if (item && item.type === 'spent' && item.date === targetDate) {
+        matches.push(item);
+      }
+    }
+
+    deleteExpensesListEl.innerHTML = '';
+    if (matches.length === 0) {
+      var emptyCard = document.createElement('div');
+      emptyCard.className =
+        'rounded-lg bg-cream-card text-on-cream-card p-6 flex flex-col items-center text-center gap-2 border border-cream-border';
+
+      var emptyIcon = document.createElement('span');
+      emptyIcon.className = 'material-symbols-outlined text-[28px] text-on-cream-muted';
+      emptyIcon.setAttribute('aria-hidden', 'true');
+      emptyIcon.textContent = 'receipt_long';
+
+      var emptyText = document.createElement('p');
+      emptyText.className = 'font-body text-body-md text-on-cream-muted';
+      emptyText.textContent = 'No expenses found for this date.';
+
+      emptyCard.appendChild(emptyIcon);
+      emptyCard.appendChild(emptyText);
+      deleteExpensesListEl.appendChild(emptyCard);
+      return;
+    }
+
+    for (var j = 0; j < matches.length; j++) {
+      (function (entry) {
+        var isSelected = entry.id === state.selectedDeleteExpenseId;
+        var iconName = CATEGORY_ICONS[entry.title] || 'receipt';
+
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('role', 'radio');
+        card.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        card.setAttribute('data-expense-id', String(entry.id || ''));
+        card.className =
+          'delete-expense-card w-full rounded-lg p-4 flex items-center gap-3 border text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-accent ' +
+          (isSelected
+            ? 'bg-brown-badge border-brown-primary text-on-cream-card'
+            : 'bg-cream-card border-cream-border text-on-cream-card hover:bg-cream-hover');
+
+        var iconWrap = document.createElement('div');
+        iconWrap.className =
+          'w-11 h-11 rounded-md bg-brown-badge text-on-brown-badge flex items-center justify-center shrink-0';
+        var iconSpan = document.createElement('span');
+        iconSpan.className = 'material-symbols-outlined text-[22px]';
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.textContent = iconName;
+        iconWrap.appendChild(iconSpan);
+
+        var info = document.createElement('div');
+        info.className = 'flex-1 min-w-0 flex flex-col gap-0.5';
+
+        var titleEl = document.createElement('p');
+        titleEl.className = 'font-headline text-title-md text-on-cream-card truncate';
+        titleEl.textContent = entry.title;
+
+        var metaEl = document.createElement('span');
+        metaEl.className = 'font-label text-label-sm text-on-cream-muted truncate';
+        metaEl.textContent = entry.comment ? entry.date + ' · ' + entry.comment : entry.date;
+
+        info.appendChild(titleEl);
+        info.appendChild(metaEl);
+
+        var right = document.createElement('div');
+        right.className = 'flex items-center gap-3 shrink-0';
+
+        var amtEl = document.createElement('span');
+        amtEl.className = 'font-mono text-title-md text-on-cream-card tabular-nums';
+        amtEl.textContent = formatINR(entry.amount);
+
+        var radioEl = document.createElement('span');
+        radioEl.className =
+          'w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ' +
+          (isSelected
+            ? 'border-brown-primary bg-brown-primary text-on-brown-primary'
+            : 'border-on-cream-muted bg-cream-input');
+        if (isSelected) {
+          var checkSpan = document.createElement('span');
+          checkSpan.className = 'material-symbols-outlined text-[14px]';
+          checkSpan.setAttribute('aria-hidden', 'true');
+          checkSpan.textContent = 'check';
+          radioEl.appendChild(checkSpan);
+        }
+
+        right.appendChild(amtEl);
+        right.appendChild(radioEl);
+
+        card.appendChild(iconWrap);
+        card.appendChild(info);
+        card.appendChild(right);
+
+        card.addEventListener('click', function () {
+          if (deleteSuccessBanner) deleteSuccessBanner.classList.add('hidden');
+          if (deleteErrorBanner) deleteErrorBanner.classList.add('hidden');
+          openDeleteDialog(entry);
+          renderDeleteExpenses();
+        });
+
+        deleteExpensesListEl.appendChild(card);
+      })(matches[j]);
+    }
+  }
+
+  if (deleteDateInput) {
+    deleteDateInput.value = state.selectedDate || getTodayISO();
+    deleteDateInput.addEventListener('change', function () {
+      var val = deleteDateInput.value || getTodayISO();
+      state.selectedDate = val;
+      try {
+        sessionStorage.setItem('pocket_personal_date', val);
+      } catch (e) {}
+      state.selectedDeleteExpenseId = null;
+      if (deleteSuccessBanner) deleteSuccessBanner.classList.add('hidden');
+      if (deleteErrorBanner) deleteErrorBanner.classList.add('hidden');
+      if (deleteConfirmDialog) deleteConfirmDialog.classList.add('hidden');
+      renderDeleteExpenses();
+    });
+  }
+
+  if (cancelDeleteBtn) {
+    cancelDeleteBtn.addEventListener('click', closeDeleteDialog);
+  }
+
+  if (confirmDeleteBtn) {
+    confirmDeleteBtn.addEventListener('click', function () {
+      var targetId = state.selectedDeleteExpenseId;
+      if (!targetId) {
+        if (deleteConfirmDialog) deleteConfirmDialog.classList.add('hidden');
+        if (deleteErrorSummary) {
+          deleteErrorSummary.textContent = 'No expense was selected for deletion.';
+        }
+        if (deleteErrorBanner) deleteErrorBanner.classList.remove('hidden');
+        return;
+      }
+
+      var all = readEntries();
+      var targetIndex = -1;
+      for (var i = 0; i < all.length; i++) {
+        if (all[i] && all[i].id === targetId && all[i].type === 'spent') {
+          targetIndex = i;
+          break;
+        }
+      }
+
+      if (targetIndex === -1) {
+        if (deleteConfirmDialog) deleteConfirmDialog.classList.add('hidden');
+        state.selectedDeleteExpenseId = null;
+        if (deleteSuccessBanner) deleteSuccessBanner.classList.add('hidden');
+        if (deleteErrorSummary) {
+          deleteErrorSummary.textContent =
+            'Could not delete: the selected expense no longer exists.';
+        }
+        if (deleteErrorBanner) deleteErrorBanner.classList.remove('hidden');
+        renderDeleteExpenses();
+        return;
+      }
+
+      var deletedEntry = all[targetIndex];
+      var next = [];
+      for (var k = 0; k < all.length; k++) {
+        if (k !== targetIndex) {
+          next.push(all[k]);
+        }
+      }
+
+      writeEntries(next);
+      state.entries = next;
+      state.selectedDeleteExpenseId = null;
+      if (deleteConfirmDialog) deleteConfirmDialog.classList.add('hidden');
+      if (deleteErrorBanner) deleteErrorBanner.classList.add('hidden');
+      if (deleteSuccessSummary) {
+        deleteSuccessSummary.textContent =
+          'Deleted "' + deletedEntry.title + '" (' + formatINR(deletedEntry.amount) + ') from your tracker.';
+      }
+      if (deleteSuccessBanner) deleteSuccessBanner.classList.remove('hidden');
+
+      renderTrackExpenses();
+      renderDeleteExpenses();
+    });
+  }
+
   // Initial screen route (enforces onboarding on first launch, PIN lock on subsequent launches)
   var initialHash = (window.location.hash || '').replace(/^#/, '');
   var initialScreen = resolveAuthorizedScreen(initialHash || 'personal');
@@ -1193,9 +1452,18 @@
   if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
     window.Capacitor.Plugins.App.addListener('backButton', function () {
       if (
+        state.currentScreen === 'delete-expense' &&
+        deleteConfirmDialog &&
+        !deleteConfirmDialog.classList.contains('hidden')
+      ) {
+        closeDeleteDialog();
+        return;
+      }
+      if (
         state.currentScreen === 'money-received' ||
         state.currentScreen === 'money-spent' ||
-        state.currentScreen === 'fixed-expense'
+        state.currentScreen === 'fixed-expense' ||
+        state.currentScreen === 'delete-expense'
       ) {
         showScreen('add-update', true);
       } else if (
