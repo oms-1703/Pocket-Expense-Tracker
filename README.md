@@ -62,6 +62,13 @@ Pocket started as a Google Stitch mobile prototype and was unified into a single
 - Create recurring **Daily** or **Monthly** (day `1–31`) expense rules with a name, amount (`₹`), category, start date, and optional end date.
 - Rules are listed in the Fixed Expense Rules screen and automatically expanded into date-wise expense records up to today when viewing **Track expenses**.
 
+### 7. Delete Expense
+
+- Accessible from the **Add an update** screen below **Fixed expense**.
+- **Date Picker:** Choose a transaction date (defaults to the active selected date or today) to view `spent` expenses recorded on that date, or an empty state if none exist.
+- **Select and Confirm:** Select a single expense card (displaying its category and amount in `₹`) to open the confirmation dialog, with the option to **Cancel** and leave all stored data unchanged.
+- **Targeted Deletion and Recalculation:** Verifies both the unique transaction ID and `type === 'spent'` so only the selected expense is deleted; **Total spent** recalculates and updates immediately while **Total received**, `received` transactions, and fixed-expense rules remain unaffected.
+
 ---
 
 ## **Screenshots**
@@ -233,7 +240,7 @@ npx serve www
 
 - **Unencrypted Expense Storage and No Cloud Backup:** Expense entries and fixed rules are stored in WebView `localStorage`—uninstalling the app or clearing app storage permanently deletes local data.
 - **External CDN Assets:** `www/index.html` currently loads Tailwind CSS (`cdn.tailwindcss.com`), Google Fonts (`Outfit`, `Commissioner`, `Red Hat Mono`), Material Symbols Outlined icons, and an optional background image from external URLs. An internet connection is required on first/uncached load for full styling and icon fonts (a local SVG background pattern fallback is included in `www/styles.css`).
-- **Append-Only Entries and Rules:** Individual expense entries and fixed-expense rules cannot yet be edited or deleted from the UI.
+- **Limited Editing and Deletion:** Individual `spent` expenses can be removed via **Delete Expense**, while editing entries or deleting `received` transactions and fixed-expense rules from the UI is not yet supported.
 - **No PIN Recovery Without Re-Onboarding:** Because there is no OTP or backend, forgetting the PIN requires using **Switch number / Log out** (which resets the PIN profile while keeping saved expenses intact).
 - **Debug Build Only:** Release signing configuration (`keystore` / `signingConfigs`) is not yet configured for Play Store distribution.
 
@@ -243,7 +250,7 @@ npx serve www
 
 - Bundle Tailwind CSS and fonts/icons locally inside `www/` for 100% offline UI rendering.
 - Migrate storage from `localStorage` to SQLite (`@capacitor-community/sqlite`) or encrypted on-device storage, plus JSON/CSV export and import.
-- Add edit and delete actions for transactions and fixed-expense rules.
+- Add edit actions for transactions and edit/delete actions for received entries and fixed-expense rules.
 - Add spending analytics, monthly budgets, and category breakdowns.
 - Optional biometric unlock (Android BiometricPrompt) alongside the 4-digit PIN.
 - Configure release keystore signing to produce release `.apk` / `.aab` builds.
